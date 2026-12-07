@@ -252,6 +252,10 @@ export interface EntEntityEdges {
   fields: EntEntityField[];
   /** Group holds the value of the group edge. */
   group: EntGroup;
+  /** Location holds the value of the location edge. */
+  location: EntEntity;
+  /** LocationEntities holds the value of the location_entities edge. */
+  location_entities: EntEntity[];
   /** MaintenanceEntries holds the value of the maintenance_entries edge. */
   maintenance_entries: EntMaintenanceEntry[];
   /** Parent holds the value of the parent edge. */
@@ -751,6 +755,8 @@ export interface EntityCreate {
   entityTypeId: string;
   /** @maxLength 255 */
   externalID?: string | null;
+  /** Only needed when ParentID is another item and this lives elsewhere (#1688). */
+  locationId?: string | null;
   /** @maxLength 255 */
   manufacturer?: string | null;
   /**
@@ -806,6 +812,17 @@ export interface EntityOut {
   itemCount: number;
   /** Warranty */
   lifetimeWarranty: boolean;
+  /**
+   * Location is resolved: this entity's own location, else the nearest
+   * location ancestor. Read-only — write via LocationID.
+   */
+  location?: EntitySummary | null;
+  /**
+   * LocationID is set only when this entity has its own location, nil when
+   * inherited. Same name as the EntityUpdate field so a GET/PUT round trip
+   * doesn't pin an inherited location or drop an explicit one.
+   */
+  locationId?: string | null;
   manufacturer: string;
   modelNumber: string;
   name: string;
@@ -837,6 +854,7 @@ export interface EntityPatch {
   entityTypeId?: string | null;
   externalID: string;
   id: string;
+  locationId?: string | null;
   parentId?: string | null;
   quantity?: number | null;
   tagIds?: string[] | null;
@@ -1008,7 +1026,6 @@ export interface EntityTypeUpdate {
 
 export interface EntityUpdate {
   archived: boolean;
-  /** @example "0" */
   assetId: string;
   /** @maxLength 1000 */
   description: string;
@@ -1020,6 +1037,11 @@ export interface EntityUpdate {
   insured: boolean;
   /** Warranty */
   lifetimeWarranty: boolean;
+  /**
+   * Only needed when ParentID is another item and this lives elsewhere (#1688).
+   * Otherwise ParentID carries the location. See resolveLocationOverride.
+   */
+  locationId?: string | null;
   manufacturer: string;
   modelNumber: string;
   /**
@@ -1371,6 +1393,7 @@ export interface EntityTemplateCreateItemRequest {
    */
   entityTypeId: string;
   externalID: string;
+  locationId?: string | null;
   /**
    * @minLength 1
    * @maxLength 255
