@@ -198,10 +198,11 @@
 
               closeDialog(DialogID.Scanner);
 
+              const errBody = data as unknown as { error?: string } | undefined;
               if (data && !error && data.id) {
                 // Entity exists
                 navigateTo(`/item/${data.id}`);
-              } else if (data && error && data.error === "Not Found") {
+              } else if (errBody && error && errBody.error === "Not Found") {
                 // Entity does not exists
                 openDialog(DialogID.CreateEntity, {
                   params: {
@@ -211,7 +212,7 @@
                 });
               } else {
                 // Other error
-                throw new Error(t("scanner.error") + " : " + data?.error);
+                throw new Error(t("scanner.error") + " : " + (errBody?.error ?? String(error)));
               }
             } catch (e) {
               handleError(e);

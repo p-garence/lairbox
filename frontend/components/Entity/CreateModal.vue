@@ -636,9 +636,7 @@
           // endpoint has no way to carry manufacturer/model (#1578).
           await restoreLastTemplate();
         }
-        if (params.externalId) {
-          form.externalId = params.externalId;
-        }
+        form.externalId = params.externalId || "";
       } else {
         selectedEntityType.value = entityTypes.value.find(t => t.isLocation) || null;
       }
@@ -703,12 +701,14 @@
       error = result.error;
       data = result.data;
     } else if (templateData.value) {
-      console.log("crea " + form.externalId);
       // If a template is selected, use the template creation endpoint
+      const chosenLocationId = (form.location?.id as string) || null;
       const templateRequest: EntityTemplateCreateItemRequest = {
         name: form.name,
         description: form.description,
-        parentId: form.location?.id as string,
+        parentId: form.parentId || (form.location?.id as string),
+        locationId:
+          form.parentId && chosenLocationId && chosenLocationId !== inheritedLocationId.value ? chosenLocationId : null,
         tagIds: form.tags,
         quantity: form.quantity,
         externalID: form.externalId,
@@ -787,6 +787,7 @@
     form.quantity = 1;
     form.description = "";
     form.color = "";
+    form.externalId = "";
     form.manufacturer = "";
     form.modelNumber = "";
     form.photos = [];

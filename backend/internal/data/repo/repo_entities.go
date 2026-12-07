@@ -131,7 +131,7 @@ type (
 		SoldTo          string `json:"soldTo"          validate:"max=255"`
 		SoldNotes       string `json:"soldNotes"`
 		// Extras
-		ExternalID string `json:"externalId"`
+		ExternalID string `json:"externalID" extensions:"x-nullable,x-omitempty"`
 		Notes      string `json:"notes"`
 		// Edges
 		TagIDs        []uuid.UUID       `json:"tagIds"`
@@ -161,7 +161,7 @@ type (
 		LocationID   uuid.UUID   `json:"locationId"         extensions:"x-nullable,x-omitempty"`
 		EntityTypeID uuid.UUID   `json:"entityTypeId"       extensions:"x-nullable,x-omitempty"`
 		TagIDs       []uuid.UUID `json:"tagIds"             extensions:"x-nullable,x-omitempty"`
-		ExternalID   string      `json:"externalID"`
+		ExternalID   string      `json:"externalID"         extensions:"x-nullable,x-omitempty"`
 	}
 
 	EntitySummary struct {
@@ -279,6 +279,7 @@ func mapEntitySummary(e *ent.Entity) EntitySummary {
 	return EntitySummary{
 		ID:            e.ID,
 		AssetID:       AssetID(e.AssetID),
+		ExternalID:    e.ExternalID,
 		Name:          e.Name,
 		Description:   e.Description,
 		ImportRef:     e.ImportRef,

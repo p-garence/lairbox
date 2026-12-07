@@ -113,7 +113,7 @@ type EntityTemplateCreateItemRequest struct {
 	EntityTypeID uuid.UUID   `json:"entityTypeId"`
 	TagIDs       []uuid.UUID `json:"tagIds"`
 	Quantity     *float64    `json:"quantity"`
-	ExternalID   string      `json:"externalID"`
+	ExternalID   string      `json:"externalID" extensions:"x-nullable,x-omitempty"`
 }
 
 // HandleEntityTemplatesCreateItem godoc

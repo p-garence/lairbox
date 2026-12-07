@@ -70,7 +70,7 @@ type (
 	GroupUpdate struct {
 		Name               string `json:"name"`
 		Currency           string `json:"currency"`
-		ExternalIdsEnabled bool   `json:"external_ids_enabled"`
+		ExternalIdsEnabled bool   `json:"external_ids_enabled" extensions:"x-nullable,x-omitempty"`
 	}
 
 	GroupInvitationCreate struct {

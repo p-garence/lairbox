@@ -54,6 +54,16 @@
                 {{ $t("global.archived") }}
               </TooltipContent>
             </Tooltip>
+            <Tooltip v-if="selectedCollection?.external_ids_enabled && item.externalID">
+              <TooltipTrigger>
+                <Badge variant="outline" class="font-mono text-xs">
+                  {{ item.externalID }}
+                </Badge>
+              </TooltipTrigger>
+              <TooltipContent>
+                {{ $t("items.external_id") }}
+              </TooltipContent>
+            </Tooltip>
             <div class="grow" />
             <Tooltip>
               <TooltipTrigger>
@@ -91,6 +101,7 @@
 
   const api = useUserApi();
   const preferences = useViewPreferences();
+  const { selectedCollection } = useCollections();
 
   const imageUrl = computed(() => {
     if (!props.item.imageId) {

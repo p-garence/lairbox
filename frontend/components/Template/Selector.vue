@@ -136,12 +136,18 @@
 
   const api = useUserApi();
 
-  const { data: templates } = useAsyncData("templates-selector", async () => {
+  const { data: templates, refresh } = useAsyncData("templates-selector", async () => {
     const { data, error } = await api.templates.getAll();
     if (error) {
       return [];
     }
     return data;
+  });
+
+  watch(open, isOpen => {
+    if (isOpen) {
+      refresh();
+    }
   });
 
   function selectTemplate(template: EntityTemplateSummary) {

@@ -852,7 +852,7 @@ export interface EntityOut {
 
 export interface EntityPatch {
   entityTypeId?: string | null;
-  externalID: string;
+  externalID?: string | null;
   id: string;
   locationId?: string | null;
   parentId?: string | null;
@@ -1031,7 +1031,7 @@ export interface EntityUpdate {
   description: string;
   entityTypeId: string;
   /** Extras */
-  externalId: string;
+  externalID?: string | null;
   fields: EntityFieldData[];
   id: string;
   insured: boolean;
@@ -1117,7 +1117,7 @@ export interface GroupStatistics {
 
 export interface GroupUpdate {
   currency: string;
-  external_ids_enabled: boolean;
+  external_ids_enabled?: boolean | null;
   name: string;
 }
 
@@ -1392,7 +1392,7 @@ export interface EntityTemplateCreateItemRequest {
    * precedence; when empty the repository falls back to the group's default.
    */
   entityTypeId: string;
-  externalID: string;
+  externalID?: string | null;
   locationId?: string | null;
   /**
    * @minLength 1

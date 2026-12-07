@@ -78,6 +78,20 @@ export function makeColumns({
       cell: ({ row }) => h("div", { class: "text-sm" }, String(row.getValue("assetId") ?? "")),
     },
     {
+      id: "externalID",
+      accessorKey: "externalID",
+      header: ({ column }) =>
+        h(
+          Button,
+          {
+            variant: "ghost",
+            onClick: () => !disableSort && column.toggleSorting(column.getIsSorted() === "asc"),
+          },
+          () => sortable(column, "items.external_id")
+        ),
+      cell: ({ row }) => h("div", { class: "font-mono text-sm" }, String(row.getValue("externalID") ?? "")),
+    },
+    {
       id: "name",
       accessorKey: "name",
       header: ({ column }) =>
