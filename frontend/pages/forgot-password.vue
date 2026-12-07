@@ -44,8 +44,8 @@
 
 <template>
   <div class="flex min-h-screen flex-col items-center justify-center p-6">
-    <div class="mb-6 flex items-center gap-2 text-3xl font-bold tracking-tight">
-      HomeB
+    <div class="mb-6 flex flex-row items-center gap-2 text-3xl font-bold tracking-tight">
+      LairB
       <AppLogo class="-mb-2 w-10" />
       x
     </div>
