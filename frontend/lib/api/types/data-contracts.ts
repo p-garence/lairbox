@@ -554,6 +554,8 @@ export interface EntPasswordResetTokens {
   updated_at: string;
   /** UsedAt holds the value of the "used_at" field. */
   used_at: string;
+  /** UserID holds the value of the "user_id" field. */
+  user_id: string;
 }
 
 export interface EntPasswordResetTokensEdges {
@@ -1006,11 +1008,13 @@ export interface EntityTypeUpdate {
 
 export interface EntityUpdate {
   archived: boolean;
+  /** @example "0" */
   assetId: string;
   /** @maxLength 1000 */
   description: string;
   entityTypeId: string;
-  externalID: string;
+  /** Extras */
+  externalId: string;
   fields: EntityFieldData[];
   id: string;
   insured: boolean;
@@ -1023,7 +1027,6 @@ export interface EntityUpdate {
    * @maxLength 255
    */
   name: string;
-  /** Extras */
   notes: string;
   parentId?: string | null;
   /** Purchase */
