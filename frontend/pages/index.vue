@@ -246,7 +246,7 @@
       >
         <div class="z-10">
           <h2 class="mt-1 flex text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            HomeB
+            LairB
             <AppLogo class="-mb-4 w-12" />
             x
           </h2>
