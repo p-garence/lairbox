@@ -5391,7 +5391,9 @@
                         "nullable": true
                     },
                     "externalID": {
-                        "type": "string"
+                        "type": "string",
+                        "x-omitempty": true,
+                        "nullable": true
                     },
                     "id": {
                         "type": "string"
@@ -5890,9 +5892,11 @@
                     "entityTypeId": {
                         "type": "string"
                     },
-                    "externalId": {
+                    "externalID": {
                         "description": "Extras",
-                        "type": "string"
+                        "type": "string",
+                        "x-omitempty": true,
+                        "nullable": true
                     },
                     "fields": {
                         "type": "array",
@@ -6095,7 +6099,9 @@
                         "type": "string"
                     },
                     "external_ids_enabled": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "x-omitempty": true,
+                        "nullable": true
                     },
                     "name": {
                         "type": "string"
@@ -6815,7 +6821,9 @@
                         "type": "string"
                     },
                     "externalID": {
-                        "type": "string"
+                        "type": "string",
+                        "x-omitempty": true,
+                        "nullable": true
                     },
                     "locationId": {
                         "type": "string",

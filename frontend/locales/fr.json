@@ -619,7 +619,7 @@
         "prev_page": "Page précédente",
         "purchase_date": "Date d'achat",
         "purchase_details": "Détails de l'achat",
-        "purchase_price": "Prix d'achat",
+        "purchase_price": "Prix",
         "purchased_from": "Acheté à",
         "quantity": "Quantité",
         "query_id": "Recherche du numéro d'ID de l'élément : { id }",

@@ -38,14 +38,6 @@
         <Separator class="mb-1" />
         <TooltipProvider :delay-duration="0">
           <div class="flex items-center gap-2">
-            <Tooltip v-if="item.insured">
-              <TooltipTrigger>
-                <MdiShieldCheck class="size-5 text-primary" />
-              </TooltipTrigger>
-              <TooltipContent>
-                {{ $t("global.insured") }}
-              </TooltipContent>
-            </Tooltip>
             <Tooltip v-if="item.archived">
               <TooltipTrigger>
                 <MdiArchive class="size-5 text-destructive" />
@@ -65,16 +57,6 @@
               </TooltipContent>
             </Tooltip>
             <div class="grow" />
-            <Tooltip>
-              <TooltipTrigger>
-                <Badge>
-                  {{ item.quantity }}
-                </Badge>
-              </TooltipTrigger>
-              <TooltipContent>
-                {{ $t("global.quantity") }}
-              </TooltipContent>
-            </Tooltip>
           </div>
         </TooltipProvider>
         <Markdown class="mb-2 line-clamp-3 text-ellipsis" :source="item.description" />

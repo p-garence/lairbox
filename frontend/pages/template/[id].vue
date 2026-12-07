@@ -197,10 +197,6 @@
           <TagSelector v-model="updateData.defaultTagIds" :tags="tags ?? []" />
           <div class="flex items-center gap-4">
             <div class="flex items-center gap-2">
-              <Switch id="editInsured" v-model:checked="updateData.defaultInsured" />
-              <Label for="editInsured" class="text-sm">{{ $t("global.insured") }}</Label>
-            </div>
-            <div class="flex items-center gap-2">
               <Switch id="editWarranty" v-model:checked="updateData.defaultLifetimeWarranty" />
               <Label for="editWarranty" class="text-sm">{{ $t("components.template.form.lifetime_warranty") }}</Label>
             </div>
@@ -308,10 +304,6 @@
             <div v-if="template.defaultTags && template.defaultTags.length > 0" class="flex justify-between">
               <dt class="text-muted-foreground">{{ $t("global.tags") }}</dt>
               <dd>{{ template.defaultTags.map(t => t.name).join(", ") }}</dd>
-            </div>
-            <div class="flex justify-between">
-              <dt class="text-muted-foreground">{{ $t("global.insured") }}</dt>
-              <dd>{{ template.defaultInsured ? $t("global.yes") : $t("global.no") }}</dd>
             </div>
             <div class="flex justify-between">
               <dt class="text-muted-foreground">{{ $t("components.template.form.lifetime_warranty") }}</dt>

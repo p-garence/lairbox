@@ -7,12 +7,16 @@
   import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
   import { useDialog } from "@/components/ui/dialog-provider";
 
+  const props = defineProps<{
+    data?: string;
+  }>();
+
   const { openDialog } = useDialog();
 
   function getQRCodeUrl(): string {
-    const currentURL = window.location.href;
+    const value = props.data || window.location.href;
     // Adjust route import as needed
-    return route(`/qrcode`, { data: encodeURIComponent(currentURL) });
+    return route(`/qrcode`, { data: encodeURIComponent(value) });
   }
 </script>
 
@@ -21,10 +25,13 @@
     <DialogContent>
       <DialogHeader>
         <DialogTitle>
-          {{ $t("components.global.page_qr_code.page_url") }}
+          {{ props.data ? $t("items.external_id") : $t("components.global.page_qr_code.page_url") }}
         </DialogTitle>
       </DialogHeader>
-      <img :src="getQRCodeUrl()" />
+      <img :src="getQRCodeUrl()" class="mx-auto" />
+      <p v-if="props.data" class="text-center font-mono text-sm text-muted-foreground">
+        {{ props.data }}
+      </p>
     </DialogContent>
   </Dialog>
 

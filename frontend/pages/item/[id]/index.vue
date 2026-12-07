@@ -232,11 +232,6 @@
 
     const ret: Details = [
       {
-        name: "items.quantity",
-        text: item.value?.quantity,
-        slot: "quantity",
-      },
-      {
         name: "items.serial_number",
         text: item.value?.serialNumber,
         copyable: true,
@@ -251,6 +246,11 @@
           ]
         : []),
       {
+        name: "items.purchase_price",
+        text: item.value?.purchasePrice || 0,
+        type: "currency",
+      },
+      {
         name: "items.model_number",
         text: item.value?.modelNumber,
         copyable: true,
@@ -259,10 +259,6 @@
         name: "items.manufacturer",
         text: item.value?.manufacturer,
         copyable: true,
-      },
-      {
-        name: "items.insured",
-        text: item.value?.insured ? "Yes" : "No",
       },
       {
         name: "items.archived",
@@ -728,8 +724,14 @@
                 v-if="typeof item.assetId === 'string' && item.assetId != ''"
                 :id="item.assetId"
                 type="asset"
+                :qr-data="selectedCollection?.external_ids_enabled && item.externalID ? item.externalID : undefined"
               />
-              <LabelMaker v-else :id="item.id" type="item" />
+              <LabelMaker
+                v-else
+                :id="item.id"
+                type="item"
+                :qr-data="selectedCollection?.external_ids_enabled && item.externalID ? item.externalID : undefined"
+              />
               <Button class="w-9 md:w-auto" :aria-label="$t('global.create_subitem')" @click="createSubitem">
                 <MdiPlus />
                 <span class="hidden md:inline">{{ $t("global.create_subitem") }}</span>
@@ -792,13 +794,6 @@
         <!-- anything in this is not rendered if on another page -->
         <BaseCard v-if="!hasNested" collapsable>
           <template #title> {{ $t("items.details") }} </template>
-          <template #title-actions>
-            <div class="mt-2 flex flex-wrap items-center justify-between gap-4">
-              <div class="space-x-1">
-                <CopyText :text="currentUrl" :icon-size="16" />
-              </div>
-            </div>
-          </template>
           <DetailsSection :details="itemDetails">
             <template #quantity="{ detail }">
               <div class="flex items-center">

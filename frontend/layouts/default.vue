@@ -437,13 +437,6 @@
       to: "/templates",
     },
     {
-      icon: MdiWrench,
-      id: 5,
-      active: computed(() => route.path === "/maintenance"),
-      name: computed(() => t("menu.maintenance")),
-      to: "/maintenance",
-    },
-    {
       icon: MdiAccount,
       id: 6,
       active: computed(() => route.path === "/profile"),

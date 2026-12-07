@@ -540,8 +540,6 @@
                   <SelectItem value="assetId"> {{ $t("items.asset_id") }} </SelectItem>
                   <SelectItem value="purchasePrice"> {{ $t("items.purchase_price") }} </SelectItem>
                   <SelectItem value="location"> {{ $t("items.location") }} </SelectItem>
-                  <SelectItem value="quantity"> {{ $t("items.quantity") }} </SelectItem>
-                  <SelectItem value="insured"> {{ $t("items.insured") }} </SelectItem>
                   <SelectItem value="archived"> {{ $t("items.archived") }} </SelectItem>
                 </SelectContent>
               </Select>

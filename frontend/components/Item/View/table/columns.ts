@@ -106,41 +106,6 @@ export function makeColumns({
       cell: ({ row }) => h("span", { class: "text-sm font-medium" }, row.getValue("name")),
     },
     {
-      id: "quantity",
-      accessorKey: "quantity",
-      header: ({ column }) =>
-        h(
-          Button,
-          {
-            variant: "ghost",
-            onClick: () => !disableSort && column.toggleSorting(column.getIsSorted() === "asc"),
-          },
-          () => sortable(column, "items.quantity")
-        ),
-      cell: ({ row }) => h("div", { class: "text-center" }, String(row.getValue("quantity") ?? "")),
-    },
-    {
-      id: "insured",
-      accessorKey: "insured",
-      header: ({ column }) =>
-        h(
-          Button,
-          {
-            variant: "ghost",
-            onClick: () => !disableSort && column.toggleSorting(column.getIsSorted() === "asc"),
-          },
-          () => sortable(column, "items.insured")
-        ),
-      cell: ({ row }) => {
-        const val = row.getValue("insured");
-        return h(
-          "div",
-          { class: "block mx-auto w-min" },
-          val ? h(Check, { class: "h-4 w-4 text-green-500" }) : h(X, { class: "h-4 w-4 text-destructive" })
-        );
-      },
-    },
-    {
       id: "purchasePrice",
       accessorKey: "purchasePrice",
       header: ({ column }) =>

@@ -3430,6 +3430,8 @@ components:
           nullable: true
         externalID:
           type: string
+          x-omitempty: true
+          nullable: true
         id:
           type: string
         locationId:
@@ -3776,9 +3778,11 @@ components:
           maxLength: 1000
         entityTypeId:
           type: string
-        externalId:
+        externalID:
           description: Extras
           type: string
+          x-omitempty: true
+          nullable: true
         fields:
           type: array
           items:
@@ -3926,6 +3930,8 @@ components:
           type: string
         external_ids_enabled:
           type: boolean
+          x-omitempty: true
+          nullable: true
         name:
           type: string
     repo.ItemAttachment:
@@ -4411,6 +4417,8 @@ components:
           type: string
         externalID:
           type: string
+          x-omitempty: true
+          nullable: true
         locationId:
           type: string
           x-omitempty: true

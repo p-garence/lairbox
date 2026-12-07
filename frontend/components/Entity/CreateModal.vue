@@ -41,28 +41,6 @@
             </TooltipContent>
           </Tooltip>
 
-          <ButtonGroup>
-            <Tooltip>
-              <TooltipTrigger>
-                <Button variant="outline" :disabled="loading" size="icon" data-pos="start" @click="openQrScannerPage()">
-                  <MdiBarcodeScan class="size-5" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{{ $t("components.entity.create_modal.product_tooltip_scan_barcode") }}</p>
-              </TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger>
-                <Button variant="outline" :disabled="loading" size="icon" data-pos="end" @click="openBarcodeDialog()">
-                  <MdiBarcode class="size-5" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{{ $t("components.entity.create_modal.product_tooltip_input_barcode") }}</p>
-              </TooltipContent>
-            </Tooltip>
-          </ButtonGroup>
         </TooltipProvider>
       </div>
     </template>
@@ -109,13 +87,6 @@
             <div class="grid grid-cols-2 gap-x-4 gap-y-1">
               <div v-if="templateData.defaultName">
                 <span class="font-medium">{{ $t("global.name") }}:</span> {{ templateData.defaultName }}
-              </div>
-              <div>
-                <span class="font-medium">{{ $t("global.quantity") }}:</span> {{ templateData.defaultQuantity }}
-              </div>
-              <div>
-                <span class="font-medium">{{ $t("global.insured") }}:</span>
-                {{ templateData.defaultInsured ? $t("global.yes") : $t("global.no") }}
               </div>
               <div v-if="templateData.defaultManufacturer">
                 <span class="font-medium">{{ $t("components.template.form.manufacturer") }}:</span>
@@ -188,18 +159,6 @@
         :max-length="255"
       />
 
-      <FormTextField
-        v-if="!selectedEntityType?.isLocation"
-        v-model.number="form.quantity"
-        :label="
-          $t('components.entity.create_modal.entity_quantity', {
-            type: t(selectedEntityType ? selectedEntityType.name : 'global.entity'),
-          })
-        "
-        type="number"
-        step="any"
-        :min="0"
-      />
       <FormTextArea
         v-model="form.description"
         :label="

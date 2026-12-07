@@ -122,14 +122,14 @@ function loadCurrencyDecimals(): Promise<void> {
   return currencyLoadingPromise;
 }
 
-export function fmtCurrency(value: number | string, currency = "USD", locale = "en-Us"): string {
+export function fmtCurrency(value: number | string, currency = "EUR", locale = "fr-FR"): string {
   if (typeof value === "string") {
     value = parseFloat(value);
   }
 
   // Normalize and validate currency code
   const normalizedCurrency = String(currency).toUpperCase();
-  const safeCurrency = /^[A-Z]{3}$/.test(normalizedCurrency) ? normalizedCurrency : "USD";
+  const safeCurrency = /^[A-Z]{3}$/.test(normalizedCurrency) ? normalizedCurrency : "EUR";
   // Derive fraction digits using the same clamp helper
   const fractionDigits = clampDecimals(safeCurrency, currencyDecimalsCache[safeCurrency] ?? 2);
 
@@ -142,7 +142,7 @@ export function fmtCurrency(value: number | string, currency = "USD", locale = "
   return formatter.format(value);
 }
 
-export async function fmtCurrencyAsync(value: number | string, currency = "USD", locale = "en-Us"): Promise<string> {
+export async function fmtCurrencyAsync(value: number | string, currency = "EUR", locale = "fr-FR"): Promise<string> {
   await loadCurrencyDecimals();
   return fmtCurrency(value, currency, locale);
 }

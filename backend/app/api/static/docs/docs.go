@@ -5141,7 +5141,9 @@ const docTemplate = `{
                     "x-omitempty": true
                 },
                 "externalID": {
-                    "type": "string"
+                    "type": "string",
+                    "x-nullable": true,
+                    "x-omitempty": true
                 },
                 "id": {
                     "type": "string"
@@ -5640,9 +5642,11 @@ const docTemplate = `{
                 "entityTypeId": {
                     "type": "string"
                 },
-                "externalId": {
+                "externalID": {
                     "description": "Extras",
-                    "type": "string"
+                    "type": "string",
+                    "x-nullable": true,
+                    "x-omitempty": true
                 },
                 "fields": {
                     "type": "array",
@@ -5845,7 +5849,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "external_ids_enabled": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "x-nullable": true,
+                    "x-omitempty": true
                 },
                 "name": {
                     "type": "string"
@@ -6565,7 +6571,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "externalID": {
-                    "type": "string"
+                    "type": "string",
+                    "x-nullable": true,
+                    "x-omitempty": true
                 },
                 "locationId": {
                     "type": "string",
