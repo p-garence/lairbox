@@ -269,7 +269,6 @@
         type: "markdown",
         text: item.value?.notes,
       },
-      ...assetID.value,
       ...item.value.fields.map(field => {
         /**
          * Support Special URL Syntax
